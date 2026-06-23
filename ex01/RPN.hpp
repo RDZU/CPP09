@@ -18,6 +18,7 @@
 #include <algorithm>
 #include <stack>
 #include <cctype>
+#include <limits>
 
 
 
@@ -32,7 +33,7 @@ class RPN
 		RPN(const RPN& other);
 		RPN& operator=(const RPN& other);
 		int execute(const std::string& input);
-		int  processOperation(char op, int a, int b);
+		long long  processOperation(char op, long long a, long long b);
 		int getResult() const;
 		void checkInput(const std::string& arguments);
 

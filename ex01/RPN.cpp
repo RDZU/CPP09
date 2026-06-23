@@ -61,7 +61,7 @@ void RPN::checkInput(const std::string& arguments)
 	}
 }
 
-int RPN::processOperation(char op, int a, int b)
+long long RPN::processOperation(char op, long long a, long long b)
 {
 	switch (op)
 	{
@@ -96,20 +96,25 @@ int RPN::execute(const std::string& input)
 		else if (input[i] == '+' || input[i] == '-' ||
 				 input[i] == '*' || input[i] == '/')
 		{
-			if (stack.size() < 2)
+			if (stack.size() < 2 )
 				throw std::runtime_error("Not enough operands for operation");
 
-			int b = stack.top();
+			long long b = stack.top();
 			stack.pop();
 
-			int a = stack.top();
+			long long a = stack.top();
 			stack.pop();
 
-			int result = processOperation(input[i], a, b);
+			long long result = processOperation(input[i], a, b);
+			if (result > std::numeric_limits<int>::max() || result < std::numeric_limits<int>::min())
+				throw std::overflow_error("Result exceeds integer limits");
 			//std ::cout << "Processing: " << a << " " << input[i] << " " << b << " = " << result << std::endl;
 			stack.push(result);
 		}
 	}
+		if (stack.size() != 1)
+			throw std::runtime_error("Not enough operands for operation");
+
 
 	return getResult();
 }
